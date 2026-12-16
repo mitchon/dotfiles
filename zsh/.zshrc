@@ -6,10 +6,12 @@ if [ ! -d "$ZINIT_HOME" ]; then
 fi
 source "${ZINIT_HOME}/zinit.zsh"
 
+
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
 zinit ice as"command" from"gh-r" \
-  atclone"./starship init zsh > init.zsh; ./starship completions zsh > _starship" \
-  atpull"%atclone" src"init.zsh"
-zinit light starship/starship
+mkdir -p ~/.zfunc
 
 zinit ice blockf;  zinit light zsh-users/zsh-completions
 
@@ -34,4 +36,8 @@ zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -- $realpath'
 
 eval "$(fzf --zsh)"
+
+if [[ "$TERM" == "xterm-ghostty" ]] && ! infocmp xterm-ghostty &>/dev/null; then
+  export TERM=xterm-256color
+fi
 
