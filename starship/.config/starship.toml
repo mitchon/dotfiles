@@ -1,0 +1,143 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+
+format = """
+$os\
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$fill\
+$cmd_duration\
+$time\
+$line_break\
+$status\
+$container\
+$nix_shell\
+$direnv\
+$character"""
+
+[container]
+symbol = " "
+
+[cmd_duration]
+min_time = 2_000
+format = "[took $duration]($style)|"
+style = "bold yellow"
+
+[direnv]
+disabled = false
+symbol = " "
+allowed_msg = 'a'
+not_allowed_msg = 'n'
+denied_msg = 'd'
+loaded_msg = 'l'
+unloaded_msg = 'u'
+
+[directory]
+read_only = " 󰌾"
+
+[fill]
+symbol = ' '
+
+[git_branch]
+format = '[$symbol$branch(:$remote_branch)]($style) '
+symbol = " "
+
+[git_commit]
+tag_symbol = '  '
+
+[nix_shell]
+format = '[$symbol(\($name\))]($style) '
+symbol = " "
+
+[os]
+disabled = false
+
+[os.symbols]
+AIX = " "
+AlmaLinux = " "
+Alpaquita = " "
+Alpine = " "
+ALTLinux = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = " "
+Artix = " "
+Bazzite = " "
+Bluefin = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Elementary = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = " "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Hurd = " "
+Illumos = " "
+InstantOS = " "
+Ios = "󰀷 "
+Kali = " "
+KDENeon = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = " "
+OpenCloudOS = " "
+openEuler = " "
+openSUSE = " "
+OracleLinux = "󰺡 "
+PikaOS = " "
+Pop = " "
+Raspbian = " "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Redox = "󰀘 "
+RockyLinux = " "
+Solus = " "
+SUSE = " "
+Ubuntu = " "
+Ultramarine = " "
+Unknown = " "
+Uos = " "
+Void = " "
+Windows = "󰍲 "
+Zorin = " "
+
+[status]
+disabled = false
+
+[time]
+disabled = false
+format = '[$time]($style)'
+time_format = '%T'
+style = 'bold cyan'
+
+[username]
+show_always = true
+format = '[$user]($style)@'
+style_user = 'bold yellow'
+style_root = 'bold red'
+
+[hostname]
+ssh_symbol = " "
+ssh_only = false
+format = '[$hostname]($style) '
+style = 'bold green'
