@@ -33,12 +33,5 @@ bindkey -e
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -- $realpath'
 
-#eval "$(fzf --zsh)"
-
-FZF_INIT="${XDG_CACHE_HOME:-$HOME/.cache}/fzf.zsh"
-if [[ ! -f "$FZF_INIT" ]] || [[ "$(command -v fzf)" -nt "$FZF_INIT" ]]; then
-  mkdir -p "${FZF_INIT:h}"
-  fzf --zsh > "$FZF_INIT"
-fi
-source "$FZF_INIT"
+eval "$(fzf --zsh)"
 
