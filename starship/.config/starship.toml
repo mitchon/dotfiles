@@ -139,5 +139,5 @@ style_root = 'bold red'
 [hostname]
 ssh_symbol = " "
 ssh_only = false
-format = '$ssh_symbol[$hostname]($style) '
+format = '[$hostname$ssh_symbol]($style) '
 style = 'bold green'
